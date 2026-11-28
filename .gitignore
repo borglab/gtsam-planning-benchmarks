@@ -1,0 +1,25 @@
+# Downloaded paper releases, generated episode data and reports
+/.cache/
+/results/
+/results-*/
+/runs/
+
+# Local extension binaries and compiler artifacts
+/build/
+/build-*/
+/cmake-build-*/
+/dist/
+*.so
+*.dylib
+*.pyd
+*.o
+
+# Python test and interpreter caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# MuJoCo's transient simulator log
+MUJOCO_LOG.TXT
+MUJOCO_LOG.txt
+.DS_Store

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$heading</title>
+<script defer src="https://cdn.plot.ly/plotly-${jsver}.min.js"></script>
+<style>
+:root{color-scheme:light;--paper:#f7f7f1;--ink:#172b29;--muted:#506461;--rule:#c9d3ca;--green:#006c57;--coral:#b44327;--panel:#fdfdf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Inter","Helvetica Neue",Arial,sans-serif}main,header,footer{width:min(1180px,92vw);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--rule)}header strong{font-size:14px;letter-spacing:.03em}nav{display:flex;gap:20px}a{color:var(--green);text-underline-offset:.2em}nav a{text-decoration:none;font-size:14px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Iowan Old Style",Baskerville,Georgia,serif;font-weight:500}h1{font-size:clamp(47px,7vw,94px);line-height:.97;letter-spacing:-.052em;max-width:800px}h2{font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.034em}h3{font-size:19px;line-height:1.25;letter-spacing:-.02em}p{max-width:79ch}.intro{padding:56px 0 25px;display:grid;grid-template-columns:2.1fr 1fr;gap:45px;align-items:end}.intro p{font-size:18px;color:var(--muted);padding-bottom:5px}.numbers{display:flex;gap:clamp(16px,4vw,70px);padding:16px 0;color:var(--muted);font-size:14px;flex-wrap:wrap}.numbers b{font:600 22px/1.1 "Inter","Helvetica Neue",sans-serif;color:var(--ink);padding-right:4px;font-variant-numeric:tabular-nums}.gallery{display:grid;grid-template-columns:repeat($tasks,minmax(0,1fr));gap:4px;margin:13px 0 46px}.task-pick{cursor:pointer;border:0;background:#e5ede6;color:var(--ink);padding:0;text-align:left;font:inherit}.task-pick img{width:100%;height:100px;object-fit:cover;display:block}.task-pick span{display:block;font-size:12px;font-weight:650;padding:7px 6px}.task-pick:hover,.task-pick:focus-visible{outline:2px solid var(--green);outline-offset:-2px}.section{border-top:1px solid var(--rule);padding:30px 0 36px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:18px}.section-head p{max-width:54ch;color:var(--muted);font-size:14px}.chart,.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:6px}.chart{min-width:0;overflow:hidden}.chart-fallback{padding:16px;color:var(--muted);font-size:14px}.caption,.fine{font-size:13px;color:var(--muted);margin-top:9px}.selector{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.selector label{font-size:14px;font-weight:600}.selector select{margin-left:6px}select{color:var(--ink);background:white;border:1px solid #879e95;border-radius:4px;padding:7px;font:inherit}.task-desc{color:var(--muted);margin:4px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sheet{padding:18px 20px}.sheet h3{margin-bottom:8px}.sheet .chart{border:0}.sheet .selector{margin:8px 0}.sheet .selector label{font-size:12px}.scroll{overflow:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:right;white-space:nowrap}th{color:var(--muted);font-size:12px;font-weight:600}th:first-child,td:first-child{text-align:left}td a{font-size:12px}tr.lead{background:#e2ede0}details{border-top:1px solid var(--rule);padding:12px 0}summary{font-weight:600;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:420px;overflow:auto;background:#edf1e8;padding:12px}.methods{display:grid;grid-template-columns:1fr 1fr;gap:20px 50px;margin:23px 0}.methods p{font-size:15px;color:var(--muted);margin-top:4px}footer{border-top:1px solid var(--rule);padding:18px 0 32px;font-size:13px;color:var(--muted)}.scrollchart{overflow-x:auto}.rankinner{min-width:calc(176px + $tasks * 112px)}.tablelink{display:inline-block;margin:8px 0}.compare{margin:18px 0 12px}.light{font-weight:400;color:var(--muted)}
+@media(max-width:800px){.intro{grid-template-columns:1fr;gap:18px;padding-top:32px}.gallery{grid-template-columns:repeat(4,1fr);margin-bottom:28px}.task-pick img{height:78px}.section-head{display:block}.section-head p{margin-top:8px}.grid{grid-template-columns:1fr}.methods{grid-template-columns:1fr}header nav{gap:10px}h1{max-width:620px}.numbers{gap:12px 20px}.sheet{padding:13px}}@media(max-width:460px){.gallery{grid-template-columns:repeat(3,1fr)}nav a:nth-child(2){display:none}.section{padding-top:23px}}
+
+.study{margin:22px 0 34px;padding-top:20px;border-top:1px solid var(--rule)}.study h3{font-family:Georgia,serif;font-size:clamp(24px,3vw,34px);font-weight:500}.study h4{margin:0 0 5px;font-size:15px}.study-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.study-head p{margin:8px 0;color:var(--muted);font-size:15px}.study-head>a{white-space:nowrap;font-size:13px}.finding{font-size:17px;margin:9px 0 5px}.study-grid,.study-chart{margin:13px 0}.study-grid .sheet{padding-bottom:5px}.task-jump{border:0;background:none;color:var(--green);font:inherit;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.17em}.readout th:nth-child(2),.readout td:nth-child(2){text-align:left}.readout{margin-top:23px}.study details{border-top:0}.study details .selector{margin:14px 0 8px}.section[hidden]{display:none}
+@media(max-width:640px){header{flex-wrap:wrap;gap:6px}header nav{flex-wrap:wrap;gap:14px}nav a:nth-child(2){display:inline}.study-head{display:block}.study-head>a{display:inline-block;margin-bottom:5px}.study-grid .sheet{padding-left:6px;padding-right:6px}.intro{padding-top:22px}.finding{font-size:16px}.study-chart .modebar{display:none}}
+[hidden]{display:none!important}.replay{margin:24px 0}.replay h3{margin-bottom:4px}.replay-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.replay figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}.replay figcaption{padding:7px 10px;font-size:14px;font-weight:600}.replay video{display:block;width:100%;height:auto}.playbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.playbar button{border:1px solid #879e95;color:var(--ink);background:var(--panel);border-radius:4px;padding:6px 10px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}.playbar input{width:min(230px,36vw);accent-color:var(--green)}.playbar output{font-size:13px;font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:680px){.replay-panels{grid-template-columns:1fr}}
+u{text-underline-offset:.16em}
+</style></head><body>
+<header><strong>GTSAM · Planning experiments</strong><nav><a href="#overview">Overview</a><a href="#detail">Task results</a>$quality_nav$study_nav<a href="#protocol">Protocol</a></nav></header>
+<main>
+<div class="intro"><h1>$heading</h1><p>How do sampling rules, tracking controllers and learned policies perform on the same simulated robot? Each task uses a common objective. $protocol</p></div>
+<div class="numbers"><span><b>$tasks</b> MuJoCo tasks</span><span><b>$methods</b> planner configurations</span><span><b>$episodes</b> episodes</span><span><b>$seconds s</b> per episode</span></div>
+<div class="gallery" aria-label="Select a robot for detailed results">$thumbs</div>
+<section class="section" id="overview"><div class="section-head"><h2>Across the tasks</h2><p>Each column ranks the median episode cost within one task. Lower cost ranks first. Hover for cost and success rate, or select a cell to explore that controller.</p></div>
+$cart_finding
+<div class="scrollchart chart"><div id="matrix" class="rankinner"><p class="chart-fallback">Interactive charts require an internet connection. The numerical results are also available in the tables below.</p></div></div>
+<p class="caption">Color encodes rank within a task. The objectives have different scales. Ties share a rank. The second-lowest distinct median cost is underlined. Neutral input commands the midpoint of each actuator’s physical range.$walker_learning</p>
+<div class="readout"><h3>Results within each task</h3><p class="fine">Each row gives the two lowest distinct median episode costs, the neutral-input reference, and the paired cost difference between GPC+ and direct GPC. “Seeds improved” counts initial conditions where GPC+ lowered episode cost. $refinement</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Lowest median</th><th>Cost</th><th>Runner-up (cost)</th><th>Neutral cost</th><th>GPC → GPC+</th><th>Seeds improved</th></tr></thead><tbody>$readout</tbody></table></div></div></section>
+<section class="section" id="detail"><div class="section-head"><h2>Inside one task</h2><div class="selector"><label>Task <select id="task"></select></label></div></div>
+<p id="taskdesc" class="task-desc"></p>
+<div class="grid"><div class="sheet"><h3>Cost by initial condition</h3><p class="fine">Each dot is one episode’s mean running cost. The green segment marks the median.</p><div class="chart" id="distribution"></div></div>
+<div class="sheet"><h3>Closed-loop running cost</h3><div class="selector"><label>Controller <select id="curveA"></select></label><label>Compare <select id="curveB"></select></label></div><p class="fine">Lines show the median at each time. Shading spans the observed seed range.</p><div class="chart" id="traces"></div></div></div>
+<section class="replay" id="replay" aria-labelledby="replay-heading" hidden><h3 id="replay-heading">Episode replays</h3>
+<p class="fine">These silent clips show seed $replay_seed for the selected controllers on the same simulation clock. The scores below give the number of evaluated starts for each controller.</p>
+<div class="replay-panels"><figure hidden><figcaption id="clipA-caption"></figcaption><video id="clipA" muted playsinline preload="metadata" aria-labelledby="clipA-caption"></video></figure>
+<figure hidden><figcaption id="clipB-caption"></figcaption><video id="clipB" muted playsinline preload="metadata" aria-labelledby="clipB-caption"></video></figure></div>
+<div class="playbar" role="group" aria-label="Synchronized replay controls"><button type="button" id="replay-go">Replay both</button><button type="button" id="replay-play">Play</button>
+<label class="sr-only" for="replay-seek">Simulated time in seconds</label><input type="range" id="replay-seek" min="0" value="0" step="0.01">
+<output aria-live="off" id="replay-clock" for="replay-seek"></output><span id="replay-message" role="status" class="fine"></span></div></section>
+<section id="cart-physical" hidden><h3 id="physical-heading">Cart-pole trajectory</h3><label>Signal <select id="cart-signal"><option>Cart position (m)</option><option>Pole error (°)</option><option>Cart speed (m/s)</option><option>Pole speed (rad/s)</option><option>Upper link error (°)</option><option>Upper link speed (rad/s)</option></select></label><p class="fine">The two selected controllers start from seed $replay_seed. The guide marks the success threshold for the selected signal.</p><div id="cart-trace"></div></section>
+<h3 class="compare">Scores and planning work</h3><p class="fine">Controllers are ranked by median cost. Success counts starts that held the physical goal over the final two seconds. The best median is highlighted and the runner-up is underlined. The arithmetic mean and sample standard deviation (SD, denominator n − 1) summarize the same episode costs. SD requires at least two seeds. Latency is the median of episode-level median decision times during this CPU run. Work is per decision. Episode links contain the applied controls, observations and per-tick costs.</p>
+<div class="scroll"><table><thead><tr><th>Controller</th><th>Median cost</th><th>Success</th><th>Mean ± SD</th><th>Seed range</th><th>Decision (ms)</th><th>Physics rollouts</th><th>Learned rollouts</th><th>Seed records</th></tr></thead><tbody id="scores"></tbody></table></div>
+<a class="tablelink" href="reported-episodes.csv" download>Download episode scores (CSV)</a>
+</section>
+$criteria
+$quality
+<section class="section" id="studies"$study_hidden><div class="section-head"><h2>Supplementary studies</h2>
+<p>$study_intro</p></div>$studies</section>
+<section class="section" id="protocol"><div class="section-head"><h2>Experiment protocol</h2><p>These measurements use the GTSAM CPU implementations. The paper’s evaluation used 100 initializations, 128 online candidates for SPC and GPC+, and larger training runs.</p></div>
+<div class="methods"><div><h3>What the score measures</h3><p>Run each task for $seconds simulated seconds and average its running cost after each reference control tick. The common reset seeds are $seedlist. The plots report medians across episodes. The linked episode records contain the observations and applied controls.</p></div>
+<div><h3>What the budget measures</h3><p>For configurations without a task-specific budget, search controllers target $samples candidates per decision. Tube and robust planning spend their budget on several branches or starting states. The table distinguishes MuJoCo trajectory evaluations from PO-MPC’s learned-model trajectories. Direct GPC evaluates a trained flow.</p></div>
+<div><h3>Learning and evaluation</h3><p>Direct GPC generates a control sequence from a conditional flow fitted to each task. GPC+ adds online MuJoCo search to a frozen flow. PO-MPC predicts candidate returns using learned dynamics, rewards and critics. The training records identify the seeds used for each fit. Evaluation freezes learned parameters. The CPU learners use fully connected networks, including on tasks where the GPC paper uses a convolutional network. The training records give the data collection and optimization work per fit.</p></div>
+<div><h3>Reading the comparison</h3><p>Timing includes Python and solver overhead and can reflect contention from parallel jobs. The recorded settings use a CPU-scale training and planning budget. Rankings describe these particular settings and initial conditions. The comparison covers the GTSAM controllers, with PPO and action inpainting omitted.</p></div></div>
+<div class="sheet"><h3>GPC training by cycle</h3><p class="fine">Final minibatch flow-matching loss for each training cycle. Select a robot to inspect its fit. Loss is in the learner’s objective units and is distinct from the closed-loop task cost.</p><div class="selector"><label>Task <select id="trainingtask"></select></label></div><div id="learningplot"></div></div>
+<details><summary>Training work by task</summary><div id="training"></div></details>
+<details><summary>Seven-task run settings and software provenance</summary><pre>$provenance</pre></details>
+
+<p class="fine">Models and task definitions come from the authors’ release. <a href="https://arxiv.org/abs/2502.13406">Kurtz &amp; Burdick, Generative Predictive Control</a> · <a href="https://github.com/vincekurtz/gpc">Original experiments</a> · <a href="https://github.com/vincekurtz/hydrax">Hydrax task models</a> · <a href="methods/README.md">Benchmark implementation and conventions</a></p></section>
+</main><footer>Model pictures are renders of the MuJoCo assets. Interactive plots load Plotly $jsver and require an internet connection. Tables and local movies work offline.</footer>
+<script id="experiment" type="application/json">$embedded</script>
+<script>
+const D=JSON.parse(document.getElementById('experiment').textContent),TA=Object.keys(D.tasks),ME=Object.keys(D.methods);
+const el=id=>document.getElementById(id), numeric=a=>[...a].sort((x,y)=>x-y), med=a=>{let b=numeric(a),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2};
+const cost=r=>r.map(x=>x.mean_cost), fmt=n=>n==null?'—':Number(n).toLocaleString('en-US',{maximumSignificantDigits:5});
+const series=(t,m)=>D.rows.filter(r=>r.task===t&&r.method===m), score=(t,m)=>med(cost(series(t,m)));
+const ordered=t=>[...ME].sort((a,b)=>score(t,a)-score(t,b)), names=Object.assign({},D.methods);
+const bg='#fdfdf8', fg='#172b29',mut='#506461',grid='#dee5dc',green='#006c57',red='#b44327';
+const options={responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d']};
+const base={paper_bgcolor:bg,plot_bgcolor:bg,font:{family:'Inter, Arial, sans-serif',color:fg,size:12},hoverlabel:{bgcolor:'#fff',align:'left'},margin:{t:16,r:20,b:50,l:40}};
+function layout(extra){return Object.assign({},base,extra)}
+function plot(id,data,settings){
+ if(!window.Plotly)return;
+ const host=el(id);
+ // Plotly autosizes from its host on resize. Keep the intended height in the page layout.
+ host.style.height=settings.height+'px';
+ Plotly.react(host,data,layout(settings),options);
+}
+function selects(id,labels){el(id).replaceChildren(...Object.entries(labels).map(([v,l])=>new Option(l,v)))}
+function success(rows){return rows.some(r=>r.held==null)?'—':rows.filter(r=>r.held).length+'/'+rows.length}
+function ranks(){
+ if(!window.Plotly)return;
+ el('matrix').querySelector('.chart-fallback')?.remove();
+ const costs=TA.map(t=>numeric(new Set(ME.map(m=>score(t,m)))));
+ const ranks=ME.map(m=>TA.map((t,i)=>1+costs[i].indexOf(score(t,m))));
+ const cells=ME.map(m=>TA.map(t=>[D.methods[m],D.tasks[t],fmt(score(t,m)),success(series(t,m))]));
+ plot('matrix',[{type:'heatmap',z:ranks,x:TA.map(t=>D.tasks[t]),y:ME.map(m=>names[m]),customdata:cells,
+ colorscale:[[0,'#216455'],[.45,'#a5cbb4'],[1,'#f0f2e3']],zmin:1,zmax:ME.length,xgap:3,ygap:3,showscale:false,
+ text:ranks.map(r=>r.map(rank=>rank===2?'<u>2</u>':String(rank))),texttemplate:'%{text}',textfont:{size:12},
+ hovertemplate:'%{customdata[1]}<br>%{customdata[0]}<br>Rank %{z} · median cost %{customdata[2]}<br>Successful starts %{customdata[3]}<extra></extra>'}],
+ {height:72+ME.length*27,margin:{t:50,r:16,b:12,l:160},xaxis:{side:'top',fixedrange:true},yaxis:{autorange:'reversed',fixedrange:true},dragmode:false});
+ if(window.Plotly)el('matrix').on('plotly_click',ev=>{let v=ev.points[0];choose(TA.find(t=>D.tasks[t]===v.x),ME.find(m=>D.methods[m]===v.y))});}
+function cartTrace(){
+ const panel=el('cart-physical'),task=el('task').value;
+ const walker=task==='walker',crane=task==='crane',humanoid=task==='humanoid',doublePole=task==='double_cart_pole';
+ panel.hidden=!walker&&!crane&&!humanoid&&!(task in D.cart_traces);if(panel.hidden)return;
+ el('physical-heading').textContent=walker?'Walker trajectory':crane?'Crane payload trajectory':humanoid?'Humanoid torso trajectory':'Cart-pole trajectory';
+ const selector=el('cart-signal');
+ if(selector.dataset.task!==task){
+   const labels=humanoid?['Torso IMU height (m)','Torso tilt (°)']:crane?['Distance to target (m)','Payload speed (m/s)']:walker?['Torso height (m)','Torso pitch (°)','Two-second mean speed (m/s)']:
+     ['Cart position (m)',doublePole?'Lower link error (°)':'Pole error (°)','Cart speed (m/s)',doublePole?'Lower link speed (rad/s)':'Pole speed (rad/s)'];
+   if(doublePole)labels.push('Upper link error (°)','Upper link speed (rad/s)');
+   selector.replaceChildren(...labels.map((label,i)=>new Option(label,String(i))));
+   selector.dataset.task=task;
+ }
+ const signal=selector.selectedIndex,limit=[.25,15,.5,1,15,1][signal];
+ const methods=[...new Set([el('curveA').value,el('curveB').value])];
+ const traces=methods.map((m,i)=>{
+   const obs=humanoid?D.humanoid_traces[m]:crane?D.crane_traces[m]:walker?D.walker_traces[m]:D.cart_traces[task][m],dt=series(task,m)[0].tick_dt;
+   const value=o=>{
+     if(walker||crane||humanoid)return o[signal];
+     const lower=Math.atan2(-o[2],-o[1])*180/Math.PI;
+     if(!doublePole)return [o[0],lower,o[3],o[4]][signal];
+     const upper=Math.atan2(-(o[2]*o[3]+o[1]*o[4]),-(o[1]*o[3]-o[2]*o[4]))*180/Math.PI;
+     return [o[0],lower,o[5],o[6],upper,o[6]+o[7]][signal];
+   };
+   return {x:obs.map((_,k)=>(k+1)*dt),y:obs.map(value),type:'scatter',mode:'lines',name:names[m],line:{color:i?red:green}};
+ });
+ const [lo,hi]=humanoid?[[.8,.8],[0,25]][signal]:crane?[[0,.15],[0,.25]][signal]:walker?[[.9,.9],[-30,30],[1.2,1.8]][signal]:[-limit,limit];
+ const guide=lo===hi?{type:'line',line:{color:green,dash:'dot'}}:
+   {type:'rect',fillcolor:'rgba(0,108,87,.12)',line:{width:0}};
+ plot('cart-trace',traces,{height:300,xaxis:{title:{text:'Simulated time (s)'}},yaxis:{title:{text:el('cart-signal').selectedOptions[0].text}},
+   shapes:[{...guide,xref:'paper',x0:0,x1:1,y0:lo,y1:hi,layer:'below'}]});
+}
+function curve(){const t=el('task').value, traces=[]; const chosen=[...new Set([el('curveA').value,el('curveB').value])];
+ for(const [i,m] of chosen.entries()){let rr=series(t,m),n=rr[0].costs.length,x=Array.from({length:n},(_,k)=>(k+1)*rr[0].tick_dt),
+ v=x.map((_,k)=>rr.map(r=>r.costs[k])),color=i?red:green;
+ traces.push({x:x.concat([...x].reverse()),y:v.map(a=>Math.max(...a)).concat(v.map(a=>Math.min(...a)).reverse()),
+ type:'scatter',mode:'lines',line:{width:0},fill:'toself',fillcolor:i?'rgba(180,67,39,.11)':'rgba(0,108,87,.13)',hoverinfo:'skip',showlegend:false},
+ {x,y:v.map(med),name:names[m],type:'scatter',mode:'lines',line:{color,width:2.3},hovertemplate:'%{x:.2f} s · %{y:.5g}<extra>%{fullData.name}</extra>'})}
+ plot('traces',traces,{height:315,xaxis:{title:{text:'Simulated time (s)'},gridcolor:grid},yaxis:{title:{text:'Running cost'},gridcolor:grid},margin:{t:18,r:10,b:68,l:65},legend:{orientation:'h',y:-.23}});updateReplays();cartTrace()}
+const replayVideos=()=>[el('clipA'),el('clipB')];
+const readyVideos=()=>replayVideos().filter(v=>!v.parentElement.hidden);
+let replayPlaying=false,replayFrame=0,replayAttempt=0;
+
+function replayClock(time,duration){
+ const seek=el('replay-seek'),bounded=Math.max(0,Math.min(duration,time));
+ seek.max=duration;seek.value=bounded;
+ el('replay-clock').textContent=bounded.toFixed(2)+' / '+duration.toFixed(2)+' s';
+}
+
+function stopReplays(){
+ replayPlaying=false;replayAttempt++;
+ cancelAnimationFrame(replayFrame);
+ for(const v of replayVideos())v.pause();
+ el('replay-play').textContent='Play';
+}
+
+function seekReplays(time){
+ const clips=readyVideos();if(!clips.length)return;
+ const duration=Math.min(...clips.map(v=>v.duration)),t=Math.min(time,duration);
+ for(const v of clips)if(Math.abs(v.currentTime-t)>.001)v.currentTime=t;
+ replayClock(t,duration);
+}
+
+function syncReplays(){
+ if(!replayPlaying)return;
+ const clips=readyVideos();if(!clips.length){stopReplays();return}
+ const [lead,...followers]=clips,duration=Math.min(...clips.map(v=>v.duration));
+ if(lead.ended||lead.currentTime>=duration){stopReplays();seekReplays(duration);return}
+ for(const v of followers)if(Math.abs(v.currentTime-lead.currentTime)>.08)v.currentTime=lead.currentTime;
+ replayClock(lead.currentTime,duration);replayFrame=requestAnimationFrame(syncReplays);
+}
+
+async function playReplays(restart){
+ const clips=readyVideos();if(!clips.length)return;
+ stopReplays();const attempt=replayAttempt;
+ const [lead]=clips,duration=Math.min(...clips.map(v=>v.duration));
+ seekReplays(restart||lead.currentTime>=duration-.005?0:lead.currentTime);
+ el('replay-message').textContent='';
+ try{
+   await Promise.all(clips.map(v=>v.play()));if(attempt!==replayAttempt)return;
+   replayPlaying=true;el('replay-play').textContent='Pause';syncReplays();
+ }catch(error){
+   if(attempt!==replayAttempt)return;
+   stopReplays();el('replay-message').textContent='Playback could not start. Try Play again.';
+ }
+}
+
+function refreshReplayPanels(){
+ const clips=readyVideos();el('replay').hidden=!clips.length;
+ if(!clips.length)return;
+ el('replay-go').textContent=clips.length===2?'Replay both':'Replay';
+ el('replay-go').disabled=el('replay-play').disabled=el('replay-seek').disabled=false;
+ replayClock(clips[0].currentTime,Math.min(...clips.map(v=>v.duration)));
+}
+
+function updateReplays(){
+ stopReplays();el('replay-message').textContent='';
+ const task=el('task').value,clips=D.replays[task]||{},methods=[el('curveA').value,el('curveB').value];
+ for(const [i,v] of replayVideos().entries()){
+   const method=methods[i],source=i&&method===methods[0]?null:clips[method];
+   el(v.id+'-caption').textContent=names[method]||'';
+   if(!source){
+     v.onloadedmetadata=v.onerror=null;v.parentElement.hidden=true;
+     if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}
+   }else if(v.getAttribute('src')!==source){
+     v.parentElement.hidden=true;
+     v.onloadedmetadata=()=>{v.parentElement.hidden=!(Number.isFinite(v.duration)&&v.duration>0);refreshReplayPanels()};
+     v.onerror=()=>{stopReplays();v.parentElement.hidden=true;refreshReplayPanels()};
+     v.src=source;v.load();
+   }else if(v.readyState>=HTMLMediaElement.HAVE_METADATA)v.currentTime=0;
+ }
+ refreshReplayPanels();
+}
+
+function initReplayControls(){
+ el('replay-go').onclick=()=>playReplays(true);
+ el('replay-play').onclick=()=>replayPlaying?stopReplays():playReplays(false);
+ el('replay-seek').oninput=()=>seekReplays(Number(el('replay-seek').value));
+}
+
+function meanAndSD(values){const mean=values.reduce((s,v)=>s+v,0)/values.length;
+ if(values.length<2)return fmt(mean)+' (SD unavailable)';
+ const variance=values.reduce((s,v)=>s+(v-mean)**2,0)/(values.length-1);return fmt(mean)+' ± '+fmt(Math.sqrt(variance))}
+function work(rows,key){let v=rows.map(r=>r.stats[key]==null?null:(r.stats[key]-(key==='rollouts'?(r.stats.calibration_rollouts||0):0))/r.decisions);return v.includes(null)?'—':fmt(med(v))}
+function detail(){const t=el('task').value,rr=D.rows.find(r=>r.task===t),order=ordered(t);
+ el('taskdesc').textContent=D.descriptions[t]+' '+rr.actuators+' actuator'+(rr.actuators===1?'':'s')+' · '+rr.knots+' planning knots over '+fmt(rr.horizon)+' s · '+fmt(1/rr.decision_dt)+' decisions/s.';
+ const points=[],markers=[];for(let i=0;i<order.length;i++){let m=order[i],rs=series(t,m),a=cost(rs);markers.push({x:med(a),y:i});for(const [j,r] of rs.entries())points.push({x:r.mean_cost,y:i+(j-(rs.length-1)/2)*Math.min(.13,.6/rs.length),text:names[m]+' · seed '+r.seed})}
+ plot('distribution',[{x:points.map(p=>p.x),y:points.map(p=>p.y),text:points.map(p=>p.text),mode:'markers',type:'scatter',marker:{color:'#87998b',size:6},hovertemplate:'%{text}<br>Mean cost %{x:.5g}<extra></extra>'},{x:markers.map(p=>p.x),y:markers.map(p=>p.y),mode:'markers',marker:{color:green,size:13,symbol:'line-ns',line:{width:2,color:green}},hovertemplate:'Median %{x:.5g}<extra></extra>'}],
+ {height:Math.max(250,54+order.length*21),showlegend:false,margin:{t:10,r:10,b:42,l:148},xaxis:{title:{text:'Mean running cost'},gridcolor:grid},yaxis:{tickvals:order.map((_,i)=>i),ticktext:order.map(m=>names[m]),autorange:'reversed',fixedrange:true}});
+ const [best,second]=new Set(order.map(m=>score(t,m)));
+ el('scores').innerHTML=order.map(m=>{let r=series(t,m),v=cost(r),refs=r.map(x=>'<a href="'+x.path+'">'+x.seed+'</a>').join(' · ');
+ const medianCost=med(v), shown=fmt(medianCost);
+ return '<tr'+(medianCost===best?' class="lead"':'')+'><td>'+names[m]+'</td><td>'+(medianCost===second?'<u>'+shown+'</u>':shown)+'</td><td>'+success(r)+'</td><td>'+meanAndSD(v)+'</td><td>'+fmt(Math.min(...v))+' – '+fmt(Math.max(...v))+'</td><td>'+fmt(med(r.map(x=>x.latency)))+'</td><td>'+work(r,'rollouts')+'</td><td>'+work(r,'model_rollouts')+'</td><td>'+refs+'</td></tr>'}).join('');
+ curve()}
+function choose(t,m){el('task').value=t;el('curveA').value=m||ordered(t)[0];el('curveB').value=ME.includes('neutral')?'neutral':ME[0];detail();el('detail').scrollIntoView({behavior:'smooth'})}
+function studies(){
+ const warm=D.studies.warm;
+ if(warm){
+   const alphas=warm.summary.map(r=>r.alpha), seeds=warm.settings.seeds;
+   for(const [id,key,mean,ytitle] of [
+     ['warm-cost','mean_cost','mean_cost','Mean episode running cost'],
+     ['warm-rate','mean_abs_action_rate','mean_abs_action_rate','Normalized action units / s']]){
+     if(!el(id))continue;
+     const traces=seeds.map((seed,i)=>({
+       x:alphas,y:alphas.map(a=>warm.episodes.find(r=>r.seed===seed&&r.alpha===a)[key]),
+       type:'scatter',mode:'lines+markers',line:{color:'#adbcb1',width:1},marker:{size:5},
+       name:'Seed '+seed,showlegend:false,hovertemplate:'Seed '+seed+' · α %{x}<br>%{y:.4g}<extra></extra>'}));
+     traces.push({x:alphas,y:warm.summary.map(r=>r[mean]),type:'scatter',mode:'lines+markers',
+       line:{color:green,width:3},marker:{size:8},name:'Seed mean',showlegend:false,
+       hovertemplate:'Across-seed mean · α %{x}<br>%{y:.4g}<extra></extra>'});
+     plot(id,traces,{height:245,margin:{t:12,r:18,b:50,l:64},xaxis:{title:{text:'Warm start α'},
+       tickvals:alphas,gridcolor:grid},yaxis:{title:{text:ytitle},rangemode:'tozero',gridcolor:grid}});
+   }
+   function warmPath(){
+     const choice=el('warm-field').value,rep=warm.representative;
+     const c=['#87998b','#006c57','#b44327'];
+     const traces=rep.curves.map((r,i)=>({x:choice==='action'?rep.action_time_s:choice==='cost'?rep.state_time_s.slice(1):rep.state_time_s,
+        y:r[choice],name:'α = '+r.alpha,type:'scatter',mode:'lines',line:{color:c[i%c.length],width:1.5},
+        hovertemplate:'%{x:.2f} s · %{y:.3g}<extra>%{fullData.name}</extra>'}));
+     plot('warm-path',traces,{height:278,margin:{t:15,r:18,b:72,l:65},
+       xaxis:{title:{text:'Simulated time (s)'},gridcolor:grid},
+       yaxis:{title:{text:el('warm-field').selectedOptions[0].text},gridcolor:grid},
+       legend:{orientation:'h',y:-.24}});
+   }
+   const panel=el('warm-field').closest('details');
+   panel.addEventListener('toggle',()=>{if(panel.open)warmPath()});
+   el('warm-field').onchange=warmPath;
+ }
+ const crane=D.studies.crane;
+ if(crane){
+   const mode={nominal:'No DR',mean:'Mean DR',cvar:'CVaR DR'},s=crane.summary;
+   const y=s.map(r=>mode[r.policy]+' · '+r.plant);
+   const data=[['hits','Reached',green],['censored','Timed out','#d9e1d7']].map(([key,name,color])=>({
+      type:'bar',orientation:'h',name,y,x:s.map(r=>r[key]),marker:{color},
+      text:s.map(r=>r[key]>0?String(r[key]):''),textposition:'inside',
+      insidetextanchor:'middle',textangle:0,textfont:{color:key==='hits'?'#fff':fg},
+      hovertemplate:'%{y}<br>%{x} '+name.toLowerCase()+'<extra></extra>'}));
+   plot('crane-hits',data,{height:296,barmode:'stack',bargap:.35,
+     margin:{t:46,r:15,b:54,l:148},xaxis:{title:{text:'Target attempts'},rangemode:'tozero',dtick:2,gridcolor:grid},
+     yaxis:{autorange:'reversed',type:'category',fixedrange:true},legend:{orientation:'h',y:1.04,yanchor:'bottom',x:0,traceorder:'normal'}});
+ }
+}
+
+function init(){el('cart-signal').onchange=cartTrace;initReplayControls();selects('task',D.tasks);selects('curveA',names);selects('curveB',names);el('curveA').value=ordered(TA[0])[0];el('curveB').value=ME.includes('neutral')?'neutral':ME[0];
+ el('task').onchange=()=>{el('curveA').value=ordered(el('task').value)[0];detail()};el('curveA').onchange=curve;el('curveB').onchange=curve;
+ document.querySelectorAll('.task-pick,.task-jump').forEach(b=>b.onclick=()=>choose(b.dataset.task));
+ const tb=el('training');for(let r of D.training){let d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');s.textContent=D.tasks[r.task]+' · '+(names[r.family]||r.family)+(Number.isFinite(r.elapsed_seconds??r.wall_seconds)?' · '+fmt(r.elapsed_seconds??r.wall_seconds)+' s':'');p.textContent=JSON.stringify(r,null,2);d.append(s,p);tb.append(d)}
+ selects('trainingtask',D.tasks);
+ function trainingPlot(){const t=el('trainingtask').value,rec=D.training.find(r=>r.task===t&&r.family==='gpc');if(!rec||!rec.losses){el('learningplot').textContent='No GPC training recorded for this task.';return}
+ plot('learningplot',[{x:rec.losses.map((_,i)=>i+1),y:rec.losses,type:'scatter',mode:'markers+lines',line:{color:green},hovertemplate:'Cycle %{x} · loss %{y:.4g}<extra></extra>'}],{height:195,margin:{t:10,r:20,b:42,l:72},xaxis:{title:{text:'Training cycle'},dtick:1,gridcolor:grid},yaxis:{title:{text:'Minibatch loss'},gridcolor:grid}})}
+ el('trainingtask').onchange=trainingPlot;trainingPlot();ranks();detail();studies()}
+document.addEventListener('DOMContentLoaded',init);
+</script></body></html>

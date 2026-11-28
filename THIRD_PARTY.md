@@ -1,0 +1,14 @@
+# Sources and attribution
+
+The task definitions and MuJoCo scenes come from the public releases accompanying Vince Kurtz and Joel Burdick’s *Generative Predictive Control*. The benchmark ports their task resets, observations, costs and control intervals to the CPU simulator. It generates episode trajectories, timings and model renders locally. [Paper](https://arxiv.org/abs/2502.13406) · [Task implementation notes](TASKS.md)
+
+| Component | Attribution and use | Upstream and license |
+|---|---|---|
+| GPC | Copyright © 2025 Vince Kurtz. The examples supply task configuration, feedback rates and experimental protocols. The separate crane study also cites the authors’ earlier experiment revision. | [Pinned release](https://github.com/vincekurtz/gpc/tree/85712bbe4faa178a8d54fa48908db0c92ca2cd6d) · [Crane experiment revision](https://github.com/vincekurtz/gpc/tree/95d22017518b9f6a957e1c190b3986567b5577fc) · [MIT license](LICENSES/GPC-MIT.txt) |
+| Hydrax | Copyright © 2024 Vince Kurtz. The seven model scenes and task costs are drawn from the pinned Hydrax release. | [Pinned release](https://github.com/vincekurtz/hydrax/tree/137590d69da97a0b7debc4fc32f4727a4dc2bcdf) · [MIT license](LICENSES/Hydrax-MIT.txt) |
+| Unitree G1 model and meshes | Copyright © 2016–2023 HangZhou YuShu TECHNOLOGY CO.,LTD. (Unitree Robotics). Hydrax credits MuJoCo Menagerie as the source of its G1 description. The humanoid uses this release’s 23-actuator model. | [Model and source acknowledgment](https://github.com/vincekurtz/hydrax/tree/137590d69da97a0b7debc4fc32f4727a4dc2bcdf/hydrax/models/g1) · [BSD 3-clause license](LICENSES/Unitree-G1-BSD-3-Clause.txt) |
+| GTSAM | Copyright © 2010 Georgia Tech Research Corporation. The planning implementations credit Akash Ratheesh and Frank Dellaert. The benchmark loads the stable and unstable Python bindings from the planning build. | [GTSAM](https://github.com/borglab/gtsam) · [BSD 2-clause license](LICENSES/GTSAM-BSD-2-Clause.txt) · [GTSAM third-party notices](https://github.com/borglab/gtsam/blob/develop/LICENSE) |
+| MuJoCo | The installed MuJoCo CPU simulator supplies dynamics, contact, sensors and rendering. The license copy comes from the installed 3.11.0 distribution. | [MuJoCo](https://github.com/google-deepmind/mujoco) · [Apache 2.0 license](LICENSES/MuJoCo-Apache-2.0.txt) |
+| Plotly | The report generator uses Plotly.py, copyright © 2016–2024 Plotly Technologies Inc. The interactive report loads the version-pinned Plotly.js runtime from its CDN. | [Plotly.py MIT license](LICENSES/Plotly-Python-MIT.txt) · [Plotly.js license](https://github.com/plotly/plotly.js/blob/v3.1.1/LICENSE) |
+
+The GPC, Hydrax and Unitree license files in `LICENSES/` are verbatim copies from the pinned checkouts. The GTSAM copy comes from `LICENSE.BSD` in the linked source checkout. Python packages are installed separately and carry their own distribution notices.
